@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I’m Sorry 🥺</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 360px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 16px;
+      color: #444;
+      margin-bottom: 15px;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 15px;
+      margin-bottom: 15px;
+    }
+
+    button {
+      position: absolute;
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 30px;
+      background: #ff5e7e;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>I messed up 😔</h1>
+    <p>
+      Last night wasn’t okay.<br>
+      I didn’t mean to hurt you.<br>
+      I’m really sorry 🥺💔
+    </p>
+
+    <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif" alt="sorry gif">
+
+    <p id="message">Are you still mad at me? 😭</p>
+  </div>
+
+  <button id="noBtn">Yes, I’m mad 😤</button>
+
+  <script>
+    const btn = document.getElementById("noBtn");
+    const msg = document.getElementById("message");
+    let tries = 0;
+
+    function moveButton() {
+      const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+      btn.style.left = x + "px";
+      btn.style.top = y + "px";
+
+      tries++;
+
+      if (tries === 3) {
+        msg.innerText = "Okay okay… I see that smile 😭💖";
+      }
+
+      if (tries === 6) {
+        msg.innerText = "I just want to talk… please? 🫶";
+      }
+    }
+
+    btn.addEventListener("mouseenter", moveButton);
+    btn.addEventListener("touchstart", moveButton);
+  </script>
+
+</body>
+</html>
